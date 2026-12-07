@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "farm_id": "TS_FARM_001",
+        "name": "TerraSpectra Farm A",
+        "crop": "Wheat",
+        "data_type": "Demonstration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.580, 12.280],
+            [76.590, 12.280],
+            [76.590, 12.290],
+            [76.580, 12.290],
+            [76.580, 12.280]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "farm_id": "TS_FARM_002",
+        "name": "TerraSpectra Farm B",
+        "crop": "Rice",
+        "data_type": "Demonstration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.670, 12.250],
+            [76.680, 12.250],
+            [76.680, 12.260],
+            [76.670, 12.260],
+            [76.670, 12.250]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "farm_id": "TS_FARM_003",
+        "name": "TerraSpectra Farm C",
+        "crop": "Maize",
+        "data_type": "Demonstration"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [76.690, 12.320],
+            [76.700, 12.320],
+            [76.700, 12.330],
+            [76.690, 12.330],
+            [76.690, 12.320]
+          ]
+        ]
+      }
+    }
+  ]
+}
