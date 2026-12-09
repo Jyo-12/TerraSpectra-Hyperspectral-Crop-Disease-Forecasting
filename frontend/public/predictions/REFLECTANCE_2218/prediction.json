@@ -1,0 +1,59 @@
+{
+    "project": "TerraSpectra",
+    "status": "success",
+    "observation": {
+        "id": "REFLECTANCE_2218",
+        "crop": "Apple",
+        "disease": "Fire Blight",
+        "acquisition_day": 20,
+        "plant_id": "plant_2.2",
+        "image_width": 512,
+        "image_height": 512,
+        "spectral_bands": 204
+    },
+    "model": {
+        "name": "Hybrid3DCNN",
+        "version": "V1-Threshold-Optimized",
+        "decision_threshold": 0.002229720586910844,
+        "probability_calibrated": false,
+        "test_accuracy": 0.9822662367572548,
+        "test_precision": 0.9665775401069518,
+        "test_recall": 0.9990787655458314,
+        "test_f1_score": 0.982559456398641,
+        "test_roc_auc": 0.9998478753791712,
+        "evaluation_scope": "Held-out acquisitions of known plants"
+    },
+    "statistics": {
+        "total_pixels": 262144,
+        "vegetation_pixels": 56098,
+        "classified_pixels": 54829,
+        "healthy_pixels": 32163,
+        "symptomatic_pixels": 22666,
+        "background_pixels": 206046,
+        "unclassified_pixels": 1269,
+        "healthy_percentage": 58.6606,
+        "symptomatic_percentage": 41.3394,
+        "vegetation_coverage_percentage": 21.3997,
+        "inference_coverage_percentage": 97.7379
+    },
+    "artifacts": {
+        "rgb_image": "rgb.png",
+        "vegetation_mask": "vegetation_mask.png",
+        "disease_overlay": "disease_overlay.png",
+        "combined_prediction": "combined_prediction.png",
+        "prediction_grid": "prediction_grid.json"
+    },
+    "geospatial": {
+        "source_gps_available": false,
+        "georeferenced": false,
+        "overlay_mode": "Demonstration",
+        "supported_crop": "Apple",
+        "geographic_coordinates": null
+    },
+    "limitations": [
+        "Predictions are not verified disease severity measurements.",
+        "Model scores are not calibrated infection probabilities.",
+        "Independent plant generalization has not been established.",
+        "Geographic overlays are demonstrations, not actual orchard surveys."
+    ]
+}

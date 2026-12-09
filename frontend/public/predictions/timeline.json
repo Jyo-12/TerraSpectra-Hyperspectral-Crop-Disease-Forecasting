@@ -1,0 +1,47 @@
+{
+    "project": "TerraSpectra",
+    "crop": "Apple",
+    "disease": "Fire Blight",
+    "biological_plant": "plant_2",
+    "timeline_type": "Observed acquisition comparison",
+    "forecasting": false,
+    "georeferenced": false,
+    "observations": [
+        {
+            "observation_id": "REFLECTANCE_2047",
+            "acquisition_day": 7,
+            "plant_id": "plant_2.1",
+            "healthy_percentage": 97.1537,
+            "symptomatic_percentage": 2.8463,
+            "vegetation_pixels": 50995,
+            "classified_pixels": 50628,
+            "prediction_path": "REFLECTANCE_2047/prediction.json",
+            "overlay_path": "REFLECTANCE_2047/disease_overlay.png",
+            "image_path": "REFLECTANCE_2047/combined_prediction.png"
+        },
+        {
+            "observation_id": "REFLECTANCE_2089",
+            "acquisition_day": 10,
+            "plant_id": "plant_2.1",
+            "healthy_percentage": 83.5853,
+            "symptomatic_percentage": 16.4147,
+            "vegetation_pixels": 59503,
+            "classified_pixels": 57875,
+            "prediction_path": "REFLECTANCE_2089/prediction.json",
+            "overlay_path": "REFLECTANCE_2089/disease_overlay.png",
+            "image_path": "REFLECTANCE_2089/combined_prediction.png"
+        },
+        {
+            "observation_id": "REFLECTANCE_2218",
+            "acquisition_day": 20,
+            "plant_id": "plant_2.2",
+            "healthy_percentage": 58.6606,
+            "symptomatic_percentage": 41.3394,
+            "vegetation_pixels": 56098,
+            "classified_pixels": 54829,
+            "prediction_path": "REFLECTANCE_2218/prediction.json",
+            "overlay_path": "REFLECTANCE_2218/disease_overlay.png",
+            "image_path": "REFLECTANCE_2218/combined_prediction.png"
+        }
+    ]
+}

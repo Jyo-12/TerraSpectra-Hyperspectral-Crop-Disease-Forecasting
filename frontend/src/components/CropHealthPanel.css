@@ -1,0 +1,158 @@
+.health-panel {
+  width: 320px;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  color: #f1f5f9;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.section-eyebrow {
+  color: #34d399;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.health-panel-header h2 {
+  margin: 8px 0;
+  font-size: 20px;
+}
+
+.health-panel-header p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0 0 16px;
+}
+
+.health-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid #065f46;
+  color: #34d399;
+  font-size: 11px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.health-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.health-card span {
+  font-size: 12px;
+}
+
+.health-card strong {
+  font-size: 30px;
+  margin: 5px 0;
+}
+
+.health-card small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.healthy-card {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+
+.symptomatic-card {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.health-distribution {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.healthy-bar {
+  background: #22c55e;
+  transition: width 0.4s ease;
+}
+
+.symptomatic-bar {
+  background: #ef4444;
+  transition: width 0.4s ease;
+}
+
+.health-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.health-statistics > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.health-statistics span {
+  color: #94a3b8;
+}
+
+.model-performance {
+  border-top: 1px solid #334155;
+  padding-top: 12px;
+}
+
+.model-performance h3 {
+  font-size: 15px;
+}
+
+.model-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.model-metrics > div {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.model-metrics strong {
+  display: block;
+  color: #34d399;
+  font-size: 19px;
+}
+
+.model-metrics span {
+  display: block;
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.evaluation-scope {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.prediction-disclaimer {
+  padding: 10px;
+  background: rgba(133, 77, 14, 0.12);
+  border: 1px solid #854d0e;
+  border-radius: 8px;
+  color: #fbbf24;
+  font-size: 10px;
+  line-height: 1.6;
+}

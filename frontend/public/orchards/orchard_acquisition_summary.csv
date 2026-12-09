@@ -1,0 +1,38 @@
+region_id,region,country,radius_km,filename,source,retrieved_at,status,raw_count,total,apple,unspecified,mapped_area_hectares,error
+IND_SHOPIAN,Shopian,India,15,IND_SHOPIAN.geojson,OpenStreetMap,2026-12-08T11:37:20.385677+00:00,success,1.0,1.0,1.0,0.0,0.0295,
+IND_SOPORE,Sopore,India,15,IND_SOPORE.geojson,OpenStreetMap,2026-12-08T11:39:16.966376+00:00,success,3.0,3.0,0.0,3.0,147.2534,
+IND_KULGAM,Kulgam,India,15,IND_KULGAM.geojson,OpenStreetMap,2026-12-08T11:41:22.109664+00:00,success,1.0,1.0,1.0,0.0,0.0733,
+IND_PULWAMA,Pulwama,India,15,IND_PULWAMA.geojson,OpenStreetMap,2026-12-08T11:43:26.849417+00:00,success,1.0,1.0,0.0,1.0,22.2342,
+IND_ANANTNAG,Anantnag,India,15,IND_ANANTNAG.geojson,OpenStreetMap,2026-12-08T11:50:40.065266+00:00,success,9.0,9.0,1.0,8.0,200.26299999999998,
+IND_BARAMULLA,Baramulla,India,15,IND_BARAMULLA.geojson,OpenStreetMap,2026-12-08T11:56:15.355552+00:00,success,3.0,3.0,0.0,3.0,147.2534,
+IND_SHIMLA,Shimla,India,20,,OpenStreetMap,2026-12-08T11:57:56.670433+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."
+IND_KINNAUR,Kinnaur,India,20,IND_KINNAUR.geojson,OpenStreetMap,2026-12-08T11:59:53.688664+00:00,success,6.0,6.0,3.0,3.0,240.8076,
+IND_KULLU,Kullu,India,15,IND_KULLU.geojson,OpenStreetMap,2026-12-08T12:01:51.094148+00:00,success,3.0,3.0,0.0,3.0,9.6977,
+IND_KOTGARH,Kotgarh,India,12,,OpenStreetMap,2026-12-08T12:07:36.207942+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."
+IND_ROHRU,Rohru,India,15,,OpenStreetMap,2026-12-08T12:09:24.063780+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."
+IND_HARSIL,Harsil,India,12,,OpenStreetMap,2026-12-08T12:12:37.457341+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."
+IND_MUKTESHWAR,Mukteshwar,India,12,,OpenStreetMap,2026-12-08T12:14:15.675868+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."
+USA_YAKIMA,Yakima Valley,United States,25,USA_YAKIMA.geojson,OpenStreetMap,2026-12-08T12:17:50.402866+00:00,success,1332.0,1332.0,10.0,1322.0,7291.2126,
+USA_WENATCHEE,Wenatchee,United States,25,USA_WENATCHEE.geojson,OpenStreetMap,2026-12-08T12:26:14.951821+00:00,success,1586.0,1586.0,32.0,1554.0,5524.7480000000005,
+USA_OKANOGAN,Okanogan,United States,20,USA_OKANOGAN.geojson,OpenStreetMap,2026-12-08T12:39:57.169405+00:00,success,20.0,20.0,0.0,20.0,31.6885,
+USA_HUDSON,Hudson Valley,United States,25,USA_HUDSON.geojson,OpenStreetMap,2026-12-08T12:43:15.003916+00:00,success,101.0,101.0,16.0,85.0,566.4531,
+USA_LAKE_ONTARIO,Lake Ontario,United States,25,USA_LAKE_ONTARIO.geojson,OpenStreetMap,2026-12-08T12:47:03.669978+00:00,success,219.0,219.0,0.0,219.0,1873.6264,
+USA_CHAMPLAIN,Champlain Valley,United States,20,USA_CHAMPLAIN.geojson,OpenStreetMap,2026-12-08T12:51:56.032516+00:00,success,9.0,9.0,2.0,7.0,73.4328,
+USA_FRUIT_RIDGE,Fruit Ridge,United States,20,USA_FRUIT_RIDGE.geojson,OpenStreetMap,2026-12-08T12:53:50.130703+00:00,success,76.0,76.0,8.0,68.0,1900.3949,
+USA_ADAMS,Adams County,United States,20,USA_ADAMS.geojson,OpenStreetMap,2026-12-08T12:57:22.878125+00:00,success,53.0,52.0,5.0,47.0,407.235,
+USA_HOOD_RIVER,Hood River Valley,United States,20,USA_HOOD_RIVER.geojson,OpenStreetMap,2026-12-08T13:02:57.469624+00:00,success,120.0,119.0,1.0,118.0,6219.768499999998,
+USA_SHENANDOAH,Shenandoah Valley,United States,20,USA_SHENANDOAH.geojson,OpenStreetMap,2026-12-08T13:06:10.135361+00:00,success,79.0,79.0,5.0,74.0,780.5082,
+USA_HENDERSON,Henderson County,United States,20,USA_HENDERSON.geojson,OpenStreetMap,2026-12-08T13:11:43.659642+00:00,success,116.0,116.0,10.0,106.0,877.0809999999999,
+USA_WATSONVILLE,Watsonville,United States,20,USA_WATSONVILLE.geojson,OpenStreetMap,2026-12-08T13:13:27.541073+00:00,success,148.0,148.0,0.0,148.0,777.922,
+ITA_SOUTH_TYROL,South Tyrol,Italy,20,ITA_SOUTH_TYROL.geojson,OpenStreetMap,2026-12-08T13:19:04.335707+00:00,success,3089.0,3086.0,1335.0,1751.0,12229.8084,
+ITA_VAL_DI_NON,Val di Non,Italy,20,ITA_VAL_DI_NON.geojson,OpenStreetMap,2026-12-08T13:20:30.194805+00:00,success,2132.0,2132.0,1005.0,1127.0,14613.715199999999,
+NZL_HAWKES_BAY,Hawke's Bay,New Zealand,25,NZL_HAWKES_BAY.geojson,OpenStreetMap,2026-12-08T13:25:17.568743+00:00,success,748.0,748.0,7.0,741.0,7563.4343,
+NZL_NELSON,Nelson,New Zealand,20,NZL_NELSON.geojson,OpenStreetMap,2026-12-08T13:30:27.894849+00:00,success,152.0,152.0,1.0,151.0,2653.026,
+FRA_LOIRE,Loire Valley,France,25,FRA_LOIRE.geojson,OpenStreetMap,2026-12-08T13:33:33.664949+00:00,success,306.0,306.0,5.0,301.0,1052.0101,
+AUS_HUON,Huon Valley,Australia,20,AUS_HUON.geojson,OpenStreetMap,2026-12-08T13:52:11.665430+00:00,success,120.0,120.0,7.0,113.0,373.5508,
+AUS_STANTHORPE,Stanthorpe,Australia,20,AUS_STANTHORPE.geojson,OpenStreetMap,2026-12-08T13:57:45.399094+00:00,success,11.0,10.0,0.0,10.0,35.2823,
+CHL_MAULE,Maule,Chile,25,CHL_MAULE.geojson,OpenStreetMap,2026-12-08T14:10:22.166361+00:00,success,223.0,223.0,0.0,223.0,7528.042600000001,
+ZAF_CERES,Ceres,South Africa,20,ZAF_CERES.geojson,OpenStreetMap,2026-12-08T14:14:00.159848+00:00,success,857.0,857.0,0.0,857.0,3035.2673,
+POL_GROJEC,Grójec,Poland,25,POL_GROJEC.geojson,OpenStreetMap,2026-12-08T14:15:18.872512+00:00,success,11684.0,11684.0,88.0,11596.0,71673.8465,
+CHN_LUOCHUAN,Luochuan,China,25,CHN_LUOCHUAN.geojson,OpenStreetMap,2026-12-08T14:27:35.328367+00:00,success,5.0,5.0,0.0,5.0,6.985199999999999,
+CHN_YANTAI,Yantai,China,25,,OpenStreetMap,2026-12-08T14:29:19.396582+00:00,failed,,,,,,"InsufficientResponseError: No matching features. Check query location, tags, and log."

@@ -1,0 +1,2 @@
+Source: OpenStreetMap contributors (ODbL). https://www.openstreetmap.org/copyright
+Mapped orchards only; crop tags may be incomplete. No disease or chemical stress assessment. Search areas may overlap.

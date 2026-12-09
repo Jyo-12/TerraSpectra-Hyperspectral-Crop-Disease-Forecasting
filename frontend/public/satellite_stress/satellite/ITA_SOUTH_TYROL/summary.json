@@ -1,0 +1,51 @@
+{
+  "region_id": "ITA_SOUTH_TYROL",
+  "period": "2026-09",
+  "baseline_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "source": "COPERNICUS/S2_SR_HARMONIZED",
+  "scale_m": 20,
+  "orchards_total": 1335,
+  "orchards_assessed": 1269,
+  "class_counts": {
+    "normal": 1149,
+    "mild": 68,
+    "moderate": 29,
+    "high": 23,
+    "insufficient_data": 66
+  },
+  "chemical_stress_status": "undetermined",
+  "thresholds": {
+    "dNDVI": -0.1,
+    "dNDRE": -0.07,
+    "dNDMI": -0.1,
+    "minimum_flags": 2,
+    "minimum_coverage": 0.6,
+    "minimum_pixels": 5,
+    "minimum_observations": 2,
+    "minimum_baseline_years": 2
+  },
+  "failed_batches": [],
+  "heatmap": {
+    "image": "stress_preview.png",
+    "geotiff": "stress_preview.tif",
+    "bounds": [
+      11.233120140185942,
+      46.317235785365156,
+      11.281267123872862,
+      46.3577133380223
+    ],
+    "scope": "1 km pilot buffer",
+    "crs": "EPSG:4326"
+  },
+  "generated_utc": "2026-12-08T17:51:24.584506+00:00",
+  "limitations": [
+    "Exploratory thresholds; not validated disease or chemical stress severity",
+    "OSM crop tagging and boundaries may be incomplete",
+    "Mixed pixels and residual cloud effects possible",
+    "No forecasting performed"
+  ]
+}
