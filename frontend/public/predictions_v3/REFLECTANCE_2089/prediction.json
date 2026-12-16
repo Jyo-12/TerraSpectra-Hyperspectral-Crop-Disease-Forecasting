@@ -1,0 +1,59 @@
+{
+  "project": "TerraSpectra",
+  "status": "success",
+  "observation": {
+    "id": "REFLECTANCE_2089",
+    "crop": "Apple",
+    "disease": "Fire Blight",
+    "acquisition_day": 10,
+    "plant_id": "plant_2.1",
+    "image_width": 512,
+    "image_height": 512,
+    "spectral_bands": 204
+  },
+  "model": {
+    "name": "HybridCNNViT",
+    "version": "V3-Threshold-Optimized",
+    "decision_threshold": 0.001310883555561304,
+    "probability_calibrated": false,
+    "evaluation_scope": "Exploratory held-out acquisition of known plants",
+    "test_accuracy": 0.9993090741593736,
+    "test_precision": 0.998620055197792,
+    "test_recall": 1.0,
+    "test_f1_score": 0.9993095512082854,
+    "test_roc_auc": 1.0
+  },
+  "statistics": {
+    "total_pixels": 262144,
+    "vegetation_pixels": 59503,
+    "classified_pixels": 57875,
+    "healthy_pixels": 44117,
+    "symptomatic_pixels": 13758,
+    "background_pixels": 202641,
+    "unclassified_pixels": 1628,
+    "healthy_percentage": 76.2280777537797,
+    "symptomatic_percentage": 23.771922246220303,
+    "vegetation_coverage_percentage": 22.698593139648438,
+    "inference_coverage_percentage": 97.26400349562206
+  },
+  "artifacts": {
+    "rgb_image": "rgb.png",
+    "vegetation_mask": "vegetation_mask.png",
+    "disease_overlay": "disease_overlay.png",
+    "combined_prediction": "combined_prediction.png",
+    "prediction_grid": "prediction_grid.json"
+  },
+  "geospatial": {
+    "source_gps_available": false,
+    "georeferenced": false,
+    "overlay_mode": "Demonstration",
+    "supported_crop": "Apple",
+    "geographic_coordinates": null
+  },
+  "limitations": [
+    "No full-image ground truth",
+    "Scores are not calibrated probabilities",
+    "Only two known biological plants; test acquisition reused",
+    "Not disease severity, chemical diagnosis, or geographic survey"
+  ]
+}

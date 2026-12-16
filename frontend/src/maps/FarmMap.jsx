@@ -1,3 +1,6 @@
+import SpectralAnalytics from "../components/SpectralAnalytics";
+import OrchardAnalytics from "../components/OrchardAnalytics";
+import { calculateRegionalAnalytics } from "../services/analyticsService";
 import { GeoJsonLayer, BitmapLayer } from "@deck.gl/layers";
 import { WebMercatorViewport } from "@deck.gl/core";
 import { loadSatelliteData, hasSatelliteData } from "../services/satelliteService";
@@ -28,6 +31,10 @@ import createFarmBoundaryLayer
 import CropHealthPanel
   from "../components/CropHealthPanel";
 
+import VisualizationWorkspace from "../components/VisualizationWorkspace";
+import RegionalKPI from "../components/RegionalKPI";
+import "../components/VisualizationWorkspace.css";
+
 import {
   APPLE_REGIONS,
   DEFAULT_COUNTRY,
@@ -36,6 +43,8 @@ import {
 
 import {
   DEFAULT_OBSERVATION,
+  DEFAULT_MODEL,
+  MODELS,
   loadObservation,
 } from "../services/predictionService";
 
@@ -144,6 +153,10 @@ export default function FarmMap() {
   const [retryCount, setRetryCount] =
     useState(0);
 
+  const [visualizationMode, setVisualizationMode] = useState("geographic");
+  const [comparisonStats, setComparisonStats] = useState(null);
+  const [selectedModel, setSelectedModel] = useState(DEFAULT_MODEL);
+
   const [selectedObservation, setSelectedObservation] =
     useState(
       typeof DEFAULT_OBSERVATION === "string"
@@ -218,11 +231,12 @@ export default function FarmMap() {
 
 
 // ======================================================
-// LOAD CNN PREDICTIONS
+// LOAD SELECTED MODEL PREDICTIONS
 // ======================================================
 
   useEffect(() => {
 
+    const controller = new AbortController();
     let active = true;
 
     async function fetchPrediction() {
@@ -234,7 +248,9 @@ export default function FarmMap() {
       try {
 
         const data = await loadObservation(
-          selectedObservation
+          selectedObservation,
+          selectedModel,
+          controller.signal
         );
 
         if (active) {
@@ -260,9 +276,10 @@ export default function FarmMap() {
 
     return () => {
       active = false;
+      controller.abort();
     };
 
-  }, [selectedObservation]);
+  }, [selectedObservation, selectedModel]);
 
 
 // ======================================================
@@ -304,6 +321,9 @@ export default function FarmMap() {
   const satelliteAvailable = hasSatelliteData(selectedRegion.id);
   const currentSatellite = satelliteData?.summary?.region_id === selectedRegion.id ? satelliteData : null;
   const stressActive = Boolean(currentSatellite && showStress);
+  const regionalResult = useMemo(() => { try { return {data: calculateRegionalAnalytics(currentSatellite)}; } catch(e) { return {error:e.message}; } }, [currentSatellite]);
+  const regionalStatus = regionalResult.error || (satelliteLoading ? "Loading satellite data" : satelliteError ? "Satellite data unavailable" : "Not assessed");
+
 
   useEffect(() => {
     const controller = new AbortController();
@@ -406,7 +426,18 @@ export default function FarmMap() {
 
   return (
 
-    <div style={mapContainerStyle}>
+    <div className="ts-dashboard">
+      <header className="ts-modebar">
+        <strong>TerraSpectra AI</strong>
+        <nav aria-label="Visualization mode">
+          {[["geographic", "Geographic Intelligence"], ["hyperspectral", "Hyperspectral Intelligence"], ["comparison", "Model Comparison"]].map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={visualizationMode === id} onClick={() => setVisualizationMode(id)}>{label}</button>
+          ))}
+        </nav>
+      </header>
+      <RegionalKPI inventory={orchardStatistics} analytics={regionalResult.data} inventoryPending={orchardLoading || !!orchardError} status={regionalStatus} region={selectedRegion.name || selectedRegion.id} />
+      <main className="ts-center">
+      <div className="ts-map" style={{visibility: visualizationMode === "geographic" ? "visible" : "hidden"}} aria-hidden={visualizationMode !== "geographic"}>
 
       {/* MAP */}
 
@@ -471,11 +502,17 @@ export default function FarmMap() {
         </Map>
 
       </DeckGL>
+      </div>
+      {visualizationMode !== "geographic" && (
+        <VisualizationWorkspace mode={visualizationMode} observationId={selectedObservation}
+          model={selectedModel} onComparison={setComparisonStats} />
+      )}
+      </main>
 
 
       {/* LEFT GEOGRAPHIC PANEL */}
 
-      <div style={controlPanelStyle}>
+      <div className="ts-left" style={controlPanelStyle}>
 
         <h2 style={titleStyle}>
           TerraSpectra AI
@@ -719,6 +756,7 @@ export default function FarmMap() {
         )}
 
 
+        <OrchardAnalytics analytics={regionalResult.data} status={regionalStatus} />
         <div style={cardStyle}>
           <strong style={greenText}>Satellite Vegetation Screening</strong>
           {!satelliteAvailable ? <p style={mutedTextStyle}>No satellite analysis exported for this region. Select Italy — South Tyrol.</p> : satelliteLoading ? <p>Loading satellite analysis...</p> : satelliteError ? <><p style={{color:"#f87171"}}>{satelliteError}</p><button style={buttonStyle} onClick={() => setSatelliteRetry(n => n+1)}>Retry</button></> : currentSatellite && <>
@@ -872,7 +910,8 @@ export default function FarmMap() {
 
       {/* RIGHT AI PANEL */}
 
-      <div style={predictionPanelStyle}>
+      <div className="ts-right" style={predictionPanelStyle}>
+        <SpectralAnalytics satellite={currentSatellite} status={regionalStatus} />
 
         <div style={experimentCardStyle}>
 
@@ -886,6 +925,22 @@ export default function FarmMap() {
             Independent of the selected geographic region.
 
           </p>
+
+          <label htmlFor="prediction-model" style={labelStyle}>
+            AI Model
+          </label>
+          <select
+            id="prediction-model"
+            value={selectedModel}
+            onChange={(event) => setSelectedModel(event.target.value)}
+            style={selectStyle}
+          >
+            {Object.values(MODELS).map((model) => (
+              <option key={model.id} value={model.id}>
+                {model.id} — {model.name}
+              </option>
+            ))}
+          </select>
 
           <label style={labelStyle}>
             Acquisition Day
@@ -947,12 +1002,27 @@ export default function FarmMap() {
         )}
 
         {prediction &&
+          prediction.modelId === selectedModel &&
+          prediction.observation?.id === selectedObservation &&
           !predictionLoading &&
           !predictionError && (
 
-            <CropHealthPanel
-              prediction={prediction}
-            />
+            <>
+              {visualizationMode === "comparison" && comparisonStats?.observationId === selectedObservation && (
+                <div style={experimentCardStyle}>
+                  <strong style={greenText}>MODEL COMPARISON</strong>
+                  <StatRow label="Agreement" value={comparisonStats.statistics.agreementPercentage == null ? "Unavailable" : `${comparisonStats.statistics.agreementPercentage.toFixed(2)}%`} />
+                  <StatRow label="Disagreement" value={comparisonStats.statistics.disagreementPercentage == null ? "Unavailable" : `${comparisonStats.statistics.disagreementPercentage.toFixed(2)}%`} />
+                  <StatRow label="Commonly classified" value={formatNumber(comparisonStats.statistics.classifiedPixels)} />
+                  <StatRow label="Both healthy" value={formatNumber(comparisonStats.statistics.bothHealthy)} />
+                  <StatRow label="Both symptomatic" value={formatNumber(comparisonStats.statistics.bothSymptomatic)} />
+                  <StatRow label="Only V3 symptomatic" value={formatNumber(comparisonStats.statistics.v1HealthyV3Symptomatic)} />
+                  <StatRow label="Only V1 symptomatic" value={formatNumber(comparisonStats.statistics.v1SymptomaticV3Healthy)} />
+                  <StatRow label="Excluded pixels" value={formatNumber(comparisonStats.statistics.excludedPixels)} />
+                </div>
+              )}
+              <CropHealthPanel prediction={prediction} />
+            </>
 
           )}
 
@@ -1018,14 +1088,6 @@ function LegendItem({ color, label }) {
 // ======================================================
 // STYLES
 // ======================================================
-
-const mapContainerStyle = {
-  position: "relative",
-  width: "100%",
-  height: "100vh",
-  background: "#0b1120",
-  overflow: "hidden",
-};
 
 const controlPanelStyle = {
   position: "absolute",

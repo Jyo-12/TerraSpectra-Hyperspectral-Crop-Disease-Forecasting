@@ -1,6 +1,6 @@
 .health-panel {
-  width: 320px;
-  padding: 20px;
+  width: 100%;
+  padding: 18px;
   background: rgba(15, 23, 42, 0.97);
   border: 1px solid #334155;
   border-radius: 16px;
@@ -28,7 +28,7 @@
 
 .health-badge {
   display: inline-block;
-  padding: 6px 10px;
+  padding: 7px 12px;
   background: rgba(52, 211, 153, 0.1);
   border: 1px solid #065f46;
   color: #34d399;
@@ -36,6 +36,86 @@
   border-radius: 20px;
   margin-bottom: 16px;
 }
+
+/* Hyperspectral viewer */
+
+.spectral-viewer {
+  background: #0b1120;
+  border: 1px solid #334155;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.spectral-viewer h3 {
+  font-size: 14px;
+  margin: 0 0 12px;
+  color: #e2e8f0;
+}
+
+.health-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.health-select:focus {
+  outline: 1px solid #34d399;
+}
+
+.spectral-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.image-caption {
+  color: #94a3b8;
+  font-size: 10px;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.spectral-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: #cbd5e1;
+}
+
+.spectral-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.healthy-dot {
+  background: #22c55e;
+}
+
+.symptomatic-dot {
+  background: #ef4444;
+}
+
+/* Health cards */
 
 .health-card {
   display: flex;
@@ -71,6 +151,8 @@
   color: #f87171;
 }
 
+/* Distribution */
+
 .health-distribution {
   display: flex;
   height: 10px;
@@ -88,6 +170,8 @@
   background: #ef4444;
   transition: width 0.4s ease;
 }
+
+/* Spatial statistics */
 
 .health-statistics {
   display: flex;
@@ -107,6 +191,8 @@
   color: #94a3b8;
 }
 
+/* Model performance */
+
 .model-performance {
   border-top: 1px solid #334155;
   padding-top: 12px;
@@ -118,7 +204,7 @@
 
 .model-metrics {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -126,12 +212,14 @@
   background: #1e293b;
   padding: 12px;
   border-radius: 8px;
+  border: 1px solid #334155;
 }
 
 .model-metrics strong {
   display: block;
   color: #34d399;
-  font-size: 19px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .model-metrics span {
@@ -148,7 +236,7 @@
 }
 
 .prediction-disclaimer {
-  padding: 10px;
+  padding: 12px;
   background: rgba(133, 77, 14, 0.12);
   border: 1px solid #854d0e;
   border-radius: 8px;
