@@ -1,3 +1,7 @@
+import HistoricalTimeline from "../components/HistoricalTimeline";
+import "../components/HistoricalTimeline.css";
+import LiveWorkspace from "../components/LiveWorkspace";
+import BackendStatus from "../components/BackendStatus";
 import SpectralAnalytics from "../components/SpectralAnalytics";
 import OrchardAnalytics from "../components/OrchardAnalytics";
 import { calculateRegionalAnalytics } from "../services/analyticsService";
@@ -430,10 +434,11 @@ export default function FarmMap() {
       <header className="ts-modebar">
         <strong>TerraSpectra AI</strong>
         <nav aria-label="Visualization mode">
-          {[["geographic", "Geographic Intelligence"], ["hyperspectral", "Hyperspectral Intelligence"], ["comparison", "Model Comparison"]].map(([id, label]) => (
+          {[["geographic", "Geographic Intelligence"], ["hyperspectral", "Hyperspectral Intelligence"], ["comparison", "Model Comparison"], ["live", "Live Inference"]].map(([id, label]) => (
             <button key={id} type="button" aria-pressed={visualizationMode === id} onClick={() => setVisualizationMode(id)}>{label}</button>
           ))}
         </nav>
+        <BackendStatus />
       </header>
       <RegionalKPI inventory={orchardStatistics} analytics={regionalResult.data} inventoryPending={orchardLoading || !!orchardError} status={regionalStatus} region={selectedRegion.name || selectedRegion.id} />
       <main className="ts-center">
@@ -503,9 +508,10 @@ export default function FarmMap() {
 
       </DeckGL>
       </div>
-      {visualizationMode !== "geographic" && (
+      {visualizationMode === "live" && <LiveWorkspace />}
+      {visualizationMode !== "geographic" && visualizationMode !== "live" && (
         <VisualizationWorkspace mode={visualizationMode} observationId={selectedObservation}
-          model={selectedModel} onComparison={setComparisonStats} />
+          model={selectedModel} onComparison={setComparisonStats} timeline={<HistoricalTimeline observations={OBSERVATIONS} observationId={selectedObservation} onChange={setSelectedObservation} />} />
       )}
       </main>
 
@@ -887,7 +893,7 @@ export default function FarmMap() {
 
         <p style={mutedTextStyle}>
 
-          ©{" "}
+          Â©{" "}
 
           <a
 

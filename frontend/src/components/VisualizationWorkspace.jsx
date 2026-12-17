@@ -3,7 +3,7 @@ import { getPredictionImages, loadModelComparison } from "../services/prediction
 
 const COLORS = { 0: [34,197,94,255], 1: [239,68,68,255], 2: [249,115,22,255], 3: [168,85,247,255] };
 const VIEWS = { combinedPrediction: "Disease heatmap", rgb: "Original RGB", vegetationMask: "Vegetation mask", diseaseOverlay: "Disease overlay" };
-export default function VisualizationWorkspace({ mode, observationId, model, onComparison }) {
+export default function VisualizationWorkspace({ mode, observationId, model, onComparison, timeline }) {
   const [view, setView] = useState("combinedPrediction");
   const [zoom, setZoom] = useState(1);
   const [opacity, setOpacity] = useState(.85);
@@ -35,6 +35,7 @@ export default function VisualizationWorkspace({ mode, observationId, model, onC
   const images = getPredictionImages(observationId, isComparison ? "V1" : model);
   return <section className="ts-workspace">
     <div className="ts-workspace-heading"><h2>{isComparison ? "Pixel-level model comparison" : "Hyperspectral intelligence"}</h2><p>{observationId} · {isComparison ? "V1 vs V3" : model} · Experimental image coordinates — not a geographic overlay</p></div>
+    {timeline}
     <div className="ts-tools">
       {!isComparison && <select aria-label="Image view" value={view} onChange={e=>setView(e.target.value)}>{Object.entries(VIEWS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>}
       <button onClick={()=>setZoom(z=>Math.max(1,z-.25))}>−</button><button onClick={()=>setZoom(z=>Math.min(4,z+.25))}>+</button><button onClick={()=>setZoom(1)}>Reset zoom ({Math.round(zoom*100)}%)</button>

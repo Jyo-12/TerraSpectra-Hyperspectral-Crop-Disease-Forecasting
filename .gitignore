@@ -218,3 +218,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TerraSpectra local development artifacts
+/TerraSpectra_API_Schema.json
+/TerraSpectra_Backend_Code.txt
+/TerraSpectra_Frontend_Integration_Source.txt
+
+/backend/TerraSpectra_Backend_Integration/
+/backend/Local_Colab_Comparison/
+/backend/Local_Colab_Comparison.zip
+/backend/Backend_Integration_Source.txt
+/backend/TerraSpectra_Backend_Code.txt
+/backend/TerraSpectra_Backend_Latest.txt
+/backend/*.zip
+
+# Local environment configuration
+.env.*
+!.env.example
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+
+/backend/TerraSpectra_Backend_PreInference.txt

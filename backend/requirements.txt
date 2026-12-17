@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+psutil
+pytest
+httpx
+python-multipart
+numpy
+scipy
+scikit-image
+spectral
+pillow
+pydantic-settings

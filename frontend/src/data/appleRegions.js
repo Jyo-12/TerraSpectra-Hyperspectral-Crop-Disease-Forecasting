@@ -20,7 +20,7 @@ export const APPLE_REGIONS = [
   {
     id: "IND",
     country: "India",
-    flag: "🇮🇳",
+    flag: "",
     regions: [
       createRegion("IND_SHOPIAN", "Shopian", "Jammu & Kashmir", 33.72, 74.83),
       createRegion("IND_SOPORE", "Sopore", "Jammu & Kashmir", 34.30, 74.47),
@@ -40,7 +40,7 @@ export const APPLE_REGIONS = [
   {
     id: "USA",
     country: "United States",
-    flag: "🇺🇸",
+    flag: "",
     regions: [
       createRegion("USA_YAKIMA", "Yakima Valley", "Washington", 46.60, -120.51),
       createRegion("USA_WENATCHEE", "Wenatchee", "Washington", 47.42, -120.31),
@@ -59,7 +59,7 @@ export const APPLE_REGIONS = [
   {
     id: "ITA",
     country: "Italy",
-    flag: "🇮🇹",
+    flag: "",
     regions: [
       createRegion("ITA_SOUTH_TYROL", "South Tyrol", "Trentino-Alto Adige", 46.50, 11.35),
       createRegion("ITA_VAL_DI_NON", "Val di Non", "Trentino", 46.35, 11.05),
@@ -68,7 +68,7 @@ export const APPLE_REGIONS = [
   {
     id: "NZL",
     country: "New Zealand",
-    flag: "🇳🇿",
+    flag: "",
     regions: [
       createRegion("NZL_HAWKES_BAY", "Hawke's Bay", "North Island", -39.64, 176.84),
       createRegion("NZL_NELSON", "Nelson", "South Island", -41.30, 173.15),
@@ -77,7 +77,7 @@ export const APPLE_REGIONS = [
   {
     id: "FRA",
     country: "France",
-    flag: "🇫🇷",
+    flag: "",
     regions: [
       createRegion("FRA_LOIRE", "Loire Valley", "Centre-Val de Loire", 47.39, 0.69),
     ],
@@ -85,7 +85,7 @@ export const APPLE_REGIONS = [
   {
     id: "AUS",
     country: "Australia",
-    flag: "🇦🇺",
+    flag: "",
     regions: [
       createRegion("AUS_HUON", "Huon Valley", "Tasmania", -43.03, 147.05),
       createRegion("AUS_STANTHORPE", "Stanthorpe", "Queensland", -28.65, 151.93),
@@ -94,7 +94,7 @@ export const APPLE_REGIONS = [
   {
     id: "CHL",
     country: "Chile",
-    flag: "🇨🇱",
+    flag: "",
     regions: [
       createRegion("CHL_MAULE", "Maule", "Maule Region", -35.43, -71.65),
     ],
@@ -102,7 +102,7 @@ export const APPLE_REGIONS = [
   {
     id: "ZAF",
     country: "South Africa",
-    flag: "🇿🇦",
+    flag: "",
     regions: [
       createRegion("ZAF_CERES", "Ceres", "Western Cape", -33.37, 19.31),
     ],
@@ -110,15 +110,15 @@ export const APPLE_REGIONS = [
   {
     id: "POL",
     country: "Poland",
-    flag: "🇵🇱",
+    flag: "",
     regions: [
-      createRegion("POL_GROJEC", "Grójec", "Masovian", 51.86, 20.87),
+      createRegion("POL_GROJEC", "GrÃ³jec", "Masovian", 51.86, 20.87),
     ],
   },
   {
     id: "CHN",
     country: "China",
-    flag: "🇨🇳",
+    flag: "",
     regions: [
       createRegion("CHN_LUOCHUAN", "Luochuan", "Shaanxi", 35.76, 109.43),
       createRegion("CHN_YANTAI", "Yantai", "Shandong", 37.46, 121.45),
